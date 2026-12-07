@@ -160,7 +160,7 @@ services:
       retries: 10
       start_period: 10s
     volumes:
-      - ./spark_output:/opt/spark/output
+      - ./spark-output:/opt/spark/output
     depends_on:
       kafka:
         condition: service_healthy
@@ -205,14 +205,11 @@ services:
         condition: service_healthy
     volumes:
       - ./spark-app:/opt/spark/app
-      - ./spark_output:/opt/spark/output
-    command: >
-      bash -lc "exec /opt/spark/bin/spark-submit
-      --master spark://spark-master:7077
-      --deploy-mode cluster
-      --conf spark.jars.ivy=/tmp/.ivy2.5.2
-      --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0
-      /opt/spark/app/stream-job.py"
+      - ./spark-output:/opt/spark/output
+      - ./bootstrap/compile-and-submit-bronze.sh:/opt/spark/bootstrap/compile-and-submit-bronze.sh:ro
+    command:
+      - bash
+      - /opt/spark/bootstrap/compile-and-submit-bronze.sh
 
 volumes:
   postgres_data:

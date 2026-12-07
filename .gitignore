@@ -6,6 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+# temp spark output
+spark-output/
+
 # Virtual environments
 .venv
 
