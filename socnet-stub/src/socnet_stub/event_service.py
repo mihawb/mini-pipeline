@@ -7,16 +7,17 @@ from fastapi import FastAPI
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
-from .generation import insert_entity, random_generator_dispatch
+from .generation import Generator, insert_entity
 
 logger = logging.getLogger("SocialNetworkStub")
 
 
 class EventGenerator:
-    def __init__(self, engine: Engine, events_per_minute: int = 0):
+    def __init__(self, engine: Engine, agentic_generation: bool, events_per_minute: int = 0):
         self.engine = engine
         self.events_per_minute = events_per_minute
         self.rate_changed = asyncio.Event()
+        generator = Generator(agentic=agentic_generation, engine=engine)
 
     async def run(self) -> None:
         while True:
@@ -28,8 +29,7 @@ class EventGenerator:
                 continue
 
             try:
-                generator = random_generator_dispatch()
-                entity = generator(self.engine)
+                entity = self.generator()
                 if entity is not None:
                     await asyncio.to_thread(insert_entity, self.engine, entity)
             except SQLAlchemyError:
