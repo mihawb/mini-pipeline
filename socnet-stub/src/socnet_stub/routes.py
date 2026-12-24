@@ -4,12 +4,12 @@ from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 
-from .event_service import EventGenerator
+from .state import State
 
 templates = Jinja2Templates(directory=Path(__file__).resolve().parents[2] / "templates")
 
 
-def create_router(event_generator: EventGenerator) -> APIRouter:
+def create_router() -> APIRouter:
     router = APIRouter()
 
     @router.get("/", response_class=HTMLResponse)
@@ -18,7 +18,7 @@ def create_router(event_generator: EventGenerator) -> APIRouter:
 
     @router.post("/update-epm")
     async def update_epm(requested_epm: int = Form(..., alias="epm")):
-        current_epm = event_generator.update_rate(requested_epm)
+        current_epm = State.update_events_per_minute(requested_epm)
         return Response(content=str(current_epm), media_type="text/plain")
 
     return router

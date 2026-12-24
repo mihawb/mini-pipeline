@@ -8,24 +8,23 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
 from .generation import Generator, insert_entity
+from .state import State
 
 logger = logging.getLogger("SocialNetworkStub")
 
 
 class EventGenerator:
-    def __init__(self, engine: Engine, agentic_generation: bool, events_per_minute: int = 0):
+    def __init__(self, engine: Engine):
         self.engine = engine
-        self.events_per_minute = events_per_minute
-        self.rate_changed = asyncio.Event()
-        generator = Generator(agentic=agentic_generation, engine=engine)
+        self.generator = Generator(agentic=State.agentic_generation, engine=engine)
 
     async def run(self) -> None:
         while True:
-            current_epm = self.events_per_minute
+            current_epm = State.events_per_minute
 
             if current_epm <= 0:
-                await self.rate_changed.wait()
-                self.rate_changed.clear()
+                await State.events_per_minute_changed.wait()
+                State.events_per_minute_changed.clear()
                 continue
 
             try:
@@ -37,22 +36,13 @@ class EventGenerator:
 
             try:
                 await asyncio.wait_for(
-                    self.rate_changed.wait(),
+                    State.events_per_minute_changed.wait(),
                     timeout=60 / current_epm,
                 )
             except asyncio.TimeoutError:
                 continue
             else:
-                self.rate_changed.clear()
-
-    def update_rate(self, requested_epm: int) -> int:
-        self.events_per_minute = max(0, min(requested_epm, 1000))
-        self.rate_changed.set()
-        logger.info(
-            "Event generation speed updated to %s events/min",
-            self.events_per_minute,
-        )
-        return self.events_per_minute
+                State.events_per_minute_changed.clear()
 
     async def lifespan(self, _: FastAPI) -> AsyncGenerator[None]:
         task = asyncio.create_task(self.run())
