@@ -16,7 +16,7 @@ logger = logging.getLogger("SocialNetworkStub")
 class EventGenerator:
     def __init__(self, engine: Engine):
         self.engine = engine
-        self.generator = Generator(agentic=State.agentic_generation, engine=engine)
+        self.generator = Generator(engine=engine)
 
     async def run(self) -> None:
         while True:

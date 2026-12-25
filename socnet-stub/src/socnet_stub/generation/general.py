@@ -1,4 +1,5 @@
 from ..entities import Base, User, Post, Follow, Rating
+from ..state import State
 from .agentic import (
     generate_random_user as user_agentic,
     generate_random_post as post_agentic,
@@ -48,15 +49,17 @@ def generate_random_rating(engine: Engine) -> Rating | None:
 
 
 class Generator:
-    def __init__(self, agentic: bool, engine: Engine) -> None:
-        self.agentic = agentic
+    def __init__(self, engine: Engine) -> None:
         self.engine = engine
 
-        generate_random_user = user_agentic if agentic else user_static
-        generate_random_post = post_agentic if agentic else post_static
-        generate_random_comment = comment_agentic if agentic else comment_static
+    def __call__(self) -> Base | None:
+        generate_random_user = user_agentic if State.agentic_generation else user_static
+        generate_random_post = post_agentic if State.agentic_generation else post_static
+        generate_random_comment = (
+            comment_agentic if State.agentic_generation else comment_static
+        )
 
-        self.weights = [
+        gens = [
             (generate_random_user, 50),
             (generate_random_post, 50),
             (generate_random_follow, 50),
@@ -64,10 +67,9 @@ class Generator:
             (generate_random_comment, 50),
         ]
 
-    def __call__(self) -> Base | None:
         return choices(
-            population=[g[0] for g in self.weights],
-            weights=[g[1] for g in self.weights],
+            population=[g[0] for g in gens],
+            weights=[g[1] for g in gens],
             k=1,
         )[0](self.engine)
 
