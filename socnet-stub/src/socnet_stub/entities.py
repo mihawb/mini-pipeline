@@ -27,7 +27,6 @@ class User(Base):
     nickname: Mapped[str] = mapped_column(String(50))
     bio: Mapped[str | None] = mapped_column(Text)
     location: Mapped[str | None] = mapped_column(String(100))
-    website: Mapped[str | None] = mapped_column(String(255))
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -92,9 +91,6 @@ class Comment(Base):
     )
     post_id: Mapped[int | None] = mapped_column(
         ForeignKey("entities.posts.id", ondelete="CASCADE")
-    )
-    parent_comment_id: Mapped[int | None] = mapped_column(
-        ForeignKey("entities.comments.id", ondelete="CASCADE")
     )
     content: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

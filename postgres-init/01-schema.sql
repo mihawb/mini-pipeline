@@ -8,7 +8,6 @@ CREATE TABLE entities.users (
     nickname VARCHAR(50) NOT NULL,
     bio TEXT,
     location VARCHAR(100),
-    website VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     is_active BOOLEAN DEFAULT TRUE
@@ -44,7 +43,6 @@ CREATE TABLE entities.comments (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INTEGER REFERENCES entities.users(id) ON DELETE CASCADE,
     post_id INTEGER REFERENCES entities.posts(id) ON DELETE CASCADE,
-    parent_comment_id INTEGER REFERENCES entities.comments(id) ON DELETE CASCADE,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
