@@ -1,1 +1,1 @@
-from .general import Generator, insert_entity
+from .generator import Generator, insert_entity
