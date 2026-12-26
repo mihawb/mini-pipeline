@@ -1,16 +1,13 @@
 import os
 
-from dotenv import load_dotenv
 from faker import Faker
 from openai import OpenAI
 
 from .fake_providers import comment_prompt_provider, post_promt_provider
 
-load_dotenv()  # won't one call in main.py suffice?
-
 MODEL = os.environ["AGENT_MODEL"]
 SYSTEM_PROPMT = (
-	"You're a user of a social media platform based around sharing short text posts. "
+    "You're a user of a social media platform based around sharing short text posts. "
     "Emojis and hashtags are allowed on the platform."
 )
 
