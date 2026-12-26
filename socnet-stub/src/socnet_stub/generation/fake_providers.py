@@ -1,5 +1,8 @@
 from faker.providers import DynamicProvider
 
+post_promt_provider = DynamicProvider(provider_name="post_prompt", elements=[])
+comment_prompt_provider = DynamicProvider(provider_name="comment_prompt", elements=[])
+
 european_cities_provider = DynamicProvider(
     provider_name="european_city",
     elements=[

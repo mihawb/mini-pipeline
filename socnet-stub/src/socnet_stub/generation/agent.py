@@ -1,24 +1,41 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+from .fake_providers import post_promt_provider, comment_prompt_provider
+from faker import Faker
 import os
 
 load_dotenv()  # won't one call in main.py suffice?
 
+MODEL = os.environ["AGENT_MODEL"]
+SYSTEM_PROPMT = (
+	"You're a user of a social media platform based around sharing short text posts. "
+    "Emojis and hashtags are allowed on the platform."
+)
+
 client = OpenAI(base_url=os.environ["AGENT_URL"], api_key=os.environ["AGENT_API_KEY"])
 
-"""
-mlx_lm.server --model mlx-community/gemma-3-1b-it-4bit --port 9999
-(default 8080 the same as spark UI at master)
-openai compeltions format
+fake = Faker(use_weighting=False)
+fake.add_provider(post_promt_provider)
+fake.add_provider(comment_prompt_provider)
 
-remove vllm from brew/uv and ollama from uv
-
-use faker for profiles, gemma3:1b for posts and comments
-"""
 
 def generate_post_content() -> str:
-	...
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROPMT},
+            {"role": "user", "content": fake.post_prompt()},
+        ],
+    )
+    return response.choices[0].message.content
 
 
 def generate_comment_content(post_content: str) -> str:
-	...
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROPMT},
+            {"role": "user", "content": fake.comment_prompt(post_content)},
+        ],
+    )
+    return response.choices[0].message.content
