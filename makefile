@@ -3,7 +3,7 @@
 .PHONY: set-up compose-up compose-down socnet-rebuild
 
 set-up:
-	cd socnet-stub && uv sync
+	cd socnet-stub && uv sync --group run
 
 compose-up:
 	./socnet-stub/.venv/bin/mlx_lm.server --model $(AGENT_MODEL) --port $(AGENT_PORT) > logs/mlx_lm-server.log 2>&1 &

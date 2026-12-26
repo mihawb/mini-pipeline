@@ -921,7 +921,6 @@ dependencies = [
     { name = "faker" },
     { name = "fastapi" },
     { name = "jinja2" },
-    { name = "mlx-lm" },
     { name = "openai" },
     { name = "psycopg", extra = ["binary"] },
     { name = "python-dotenv" },
@@ -935,13 +934,15 @@ dev = [
     { name = "ipython" },
     { name = "isort" },
 ]
+run = [
+    { name = "mlx-lm" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "faker", specifier = ">=40.83.0" },
     { name = "fastapi", specifier = ">=0.163.1" },
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "mlx-lm", specifier = ">=0.32.2" },
     { name = "openai", specifier = ">=3.76.1" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
@@ -955,6 +956,7 @@ dev = [
     { name = "ipython", specifier = ">=9.19.1" },
     { name = "isort", specifier = ">=9.0.2" },
 ]
+run = [{ name = "mlx-lm", specifier = ">=0.32.2" }]
 
 [[package]]
 name = "sqlalchemy"
