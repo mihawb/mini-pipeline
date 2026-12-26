@@ -1,8 +1,10 @@
-from openai import OpenAI
-from dotenv import load_dotenv
-from .fake_providers import post_promt_provider, comment_prompt_provider
-from faker import Faker
 import os
+
+from dotenv import load_dotenv
+from faker import Faker
+from openai import OpenAI
+
+from .fake_providers import comment_prompt_provider, post_promt_provider
 
 load_dotenv()  # won't one call in main.py suffice?
 

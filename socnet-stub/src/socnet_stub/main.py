@@ -1,6 +1,7 @@
-from fastapi import FastAPI
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
+from fastapi import FastAPI
 
 from .database import engine
 from .event_service import EventGenerator

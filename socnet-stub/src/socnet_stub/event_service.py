@@ -1,7 +1,7 @@
 import asyncio
 import logging
-from contextlib import suppress
 from collections.abc import AsyncGenerator
+from contextlib import suppress
 
 from fastapi import FastAPI
 from sqlalchemy.engine import Engine

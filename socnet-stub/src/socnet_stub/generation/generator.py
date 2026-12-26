@@ -1,3 +1,10 @@
+import logging
+from random import choices
+
+from sqlalchemy import Engine
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
 from ..entities import Base
 from .kernels import (
     generate_random_user,
@@ -6,13 +13,6 @@ from .kernels import (
     generate_random_rating,
     generate_random_comment,
 )
-
-from sqlalchemy import Engine
-from sqlalchemy.orm import Session
-from sqlalchemy.exc import IntegrityError
-
-import logging
-from random import choices
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("SocialNetworkStub")

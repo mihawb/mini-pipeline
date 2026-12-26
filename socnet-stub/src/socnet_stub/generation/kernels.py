@@ -1,15 +1,14 @@
-from ..entities import User, Post, Follow, Rating, Comment
-from .fake_providers import european_cities_provider
-from .agent import generate_post_content, generate_comment_content
-from ..state import State
-
-from sqlalchemy import Engine, func, select
-from sqlalchemy.orm import Session
-from faker import Faker
-
 import logging
 from random import randint
 
+from faker import Faker
+from sqlalchemy import Engine, func, select
+from sqlalchemy.orm import Session
+
+from ..entities import Comment, Follow, Post, Rating, User
+from ..state import State
+from .agent import generate_comment_content, generate_post_content
+from .fake_providers import european_cities_provider
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("SocialNetworkStub")
